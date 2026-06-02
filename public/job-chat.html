@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Job Platform Chat</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f5f7fb;
+      margin:0;
+      padding:40px;
+      overflow-y:auto;
+    }
+
+    .app{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .card{
+      background:white;
+      border-radius:16px;
+      padding:24px;
+      margin-bottom:24px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .card h2{
+      margin-top:0;
+      margin-bottom:20px;
+    }
+
+    .job-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    label{
+      font-weight:600;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      box-sizing:border-box;
+      font-size:15px;
+    }
+
+    #messages{
+      max-height:300px;
+      overflow-y:auto;
+      margin-bottom:20px;
+    }
+
+    .msg{
+      padding:14px;
+      border-radius:12px;
+      margin-bottom:12px;
+      line-height:1.5;
+      font-size:16px;
+    }
+
+    .candidate{
+      background:#dbeafe;
+    }
+
+    .employer{
+      background:#dcfce7;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-card p {
+      color: #444;
+      margin: 8px 0;
+    }
+    textarea{
+      height:60px;
+      resize:vertical;
+    }
+    
+    .input-row{
+      display:flex;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .input-row textarea{
+      flex:1;
+    }
+
+    .input-row button{
+      width:120px;
+    }
+    button{
+      margin-top:12px;
+      padding:12px 20px;
+      border:none;
+      border-radius:8px;
+      background:#2563eb;
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      font-size:15px;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    .subtitle{
+      color:#666;
+      margin-top:-10px;
+      margin-bottom:20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="card">
+      <h2>AI Recruitment Assistant</h2>
+      <p class="subtitle">Job details used by the AI agent when replying to candidate messages.</p>
+
+      <div class="job-grid">
+        <div>
+          <label>Job Title</label>
+          <input id="jobTitle" value="Junior Software Developer">
+        </div>
+
+        <div>
+          <label>Salary Range</label>
+          <input id="salaryRange" value="SGD 3000 - 4000">
+        </div>
+
+        <div>
+          <label>Work Arrangement</label>
+          <input id="workArrangement" value="Hybrid">
+        </div>
+
+        <div>
+          <label>Required Skills</label>
+          <input id="skills" value="React, ASP.NET Core, SQL">
+        </div>
+      </div>
+    </div>
+    
+    <div class="card status-card">
+      <h2>Agent Status</h2>
+
+    <div class="status-row">
+      <span class="status-dot"></span>
+      <span id="agentStatus">AI Agent: Monitoring</span>
+    </div>
+
+      <p><strong>Last message detected:</strong> <span id="lastMessage">None yet</span></p>
+      <p><strong>Last reply generated:</strong> <span id="lastReply">None yet</span></p>
+    </div>
+
+    <div class="card">
+      <h2>Candidate Conversation</h2>
+
+      <div id="messages">
+        <div class="msg candidate">
+          Hello, I would like to apply for the Junior Software Developer position.
+        </div>
+      </div>
+
+      <div class="input-row">
+        <textarea id="messageInput"
+            placeholder="Type candidate message here..."></textarea>
+
+        <button onclick="sendMessage()">Send</button>
+</div>
+    </div>
+
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("messageInput");
+      const messages = document.getElementById("messages");
+
+      if (!input.value.trim()) return;
+
+      const div = document.createElement("div");
+      div.className = "msg candidate";
+      div.textContent = input.value;
+
+      messages.appendChild(div);
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function sendEmployerReply(text) {
+      const messages = document.getElementById("messages");
+
+      const div = document.createElement("div");
+      div.className = "msg employer";
+      div.textContent = text;
+
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function updateLastMessage(text) {
+      document.getElementById("lastMessage").textContent = text;
+    }
+
+    function updateLastReply(text) {
+      document.getElementById("lastReply").textContent = text;
+    }
+  </script>
+</body>
+</html>
